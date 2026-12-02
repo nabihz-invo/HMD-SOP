@@ -111,8 +111,10 @@
 
   /* ---------- Steps ---------- */
   .steps { margin: 0 0 16px; padding: 0; list-style: none; counter-reset: step; }
-  .steps li { counter-increment: step; position: relative; padding: 0 0 12px 44px; }
-  .steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: var(--paper); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
+  .steps > li { counter-increment: step; position: relative; padding: 0 0 12px 44px; }
+  .steps > li ul { margin: 6px 0 0; padding-left: 20px; }
+  .steps > li ul li { margin-bottom: 4px; }
+  .steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--navy); color: var(--paper); font-weight: 700; font-size: 14px; display: grid; place-items: center; }
 
   /* ---------- Boxes ---------- */
   .note, .action, .rule-box { border-radius: 8px; padding: 14px 16px; margin: 16px 0 0; font-size: 15px; }
@@ -216,9 +218,9 @@
     .tabbar, .sidebar { display: none !important; }
     .layout { display: block; padding: 0; }
     .tab-panel { display: block !important; break-before: page; }
-    .cover, .panel-head, th, .steps li::before, .stage-num, .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .cover, .panel-head, th, .steps > li::before, .stage-num, .tag { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     section { padding: 14px 0; }
-    .card, .note, .action, .rule-box, tr, .steps li, .stage { break-inside: avoid; }
+    .card, .note, .action, .rule-box, tr, .steps > li, .stage { break-inside: avoid; }
   }
 </style>
 </head>
@@ -230,7 +232,7 @@
   <div class="cover-inner">
     <div class="cover-top">
       <div class="logo" role="img" aria-label="Invocom"></div>
-      <div>HMD operations · Version 3 · 11 November 2026</div>
+      <div>HMD operations · Version 4 · 2 December 2026</div>
     </div>
     <div class="eyebrow">HMD · Team guide</div>
     <h1>Website, HubSpot and SAP</h1>
@@ -239,7 +241,7 @@
     <div class="meta">
       <div><span>For</span>HMD sales, parts, service, finance and logistics teams</div>
       <div><span>Prepared by</span>Invocom</div>
-      <div><span>Replaces</span>Version 2 of 26 October 2026</div>
+      <div><span>Replaces</span>Version 3 of 11 November 2026</div>
     </div>
   </div>
 </header>
@@ -254,6 +256,7 @@
     <button role="tab" data-tab="parts"><span class="dot" style="background:var(--red)"></span>Spare Parts</button>
     <button role="tab" data-tab="rental"><span class="dot" style="background:var(--teal)"></span>Rental</button>
     <button role="tab" data-tab="maintenance"><span class="dot" style="background:#F2A43A"></span>Maintenance</button>
+    <button role="tab" data-tab="cms">Website content</button>
     <button role="tab" data-tab="notifications">Notifications</button>
     <button role="tab" data-tab="help">Help</button>
   </div>
@@ -287,6 +290,7 @@
         <tr><th>Tab</th><th>Read it when</th></tr>
         <tr><td>Website &amp; HubSpot</td><td>You want to know what the customer fills in, what you find on a deal, who owns it and which HMD company it belongs to.</td></tr>
         <tr><td>Products &amp; prices</td><td>You want to know where the website's products and prices come from, and who fixes them.</td></tr>
+        <tr><td>Website content</td><td>You want to change a page text, banner, homepage slide, industry page or FAQ.</td></tr>
         <tr><td>Machinery · Spare Parts · Rental · Maintenance</td><td>You work deals in that pipeline. Each tab shows the stages, what happens by itself, what you do and who is notified.</td></tr>
         <tr><td>Notifications</td><td>You want one list of every email, WhatsApp message, task and alert, and when it goes out.</td></tr>
         <tr><td>Help</td><td>Something looks wrong, or you meet a word you do not know.</td></tr>
@@ -384,7 +388,15 @@
 
   <section id="ov-new">
     <h2>What's new</h2>
-    <p class="lead">The latest changes first. Version 3 replaces version 2 of 26 October 2026.</p>
+    <p class="lead">The latest changes first. Version 4 replaces version 3 of 11 November 2026.</p>
+    <h3>Version 4 · 2 December 2026</h3>
+    <ul class="checklist">
+      <li><b>Create a PI from HubSpot.</b> Spare parts deals made by hand now get their PI from the <b>Create PI</b> button on the deal, with a parts list you build in HubSpot. See <a href="#sp-create-pi">Create a PI from HubSpot</a>.</li>
+      <li><b>Link an existing SAP quotation</b> to a deal with the <b>Link to PI</b> button.</li>
+      <li><b>Website requests and hand-made deals are now handled differently.</b> Website spare parts requests get their PI automatically; deals created by hand never do, whatever their stage.</li>
+      <li><b>Website content is edited in the CMS.</b> Page texts, banners, homepage slides, industry pages and the FAQ are changed without a developer. See the <a href="#cms">Website content tab</a>.</li>
+      <li><b>Customer numbers in SAP follow HMD's rule:</b> spare parts customers get an AS… number, all others a C… number, and an existing customer is found by email or exact company name before a new one is made.</li>
+    </ul>
     <h3>Version 3 · 11 November 2026</h3>
     <ul class="checklist">
       <li><b>SAP Global is the one source for the catalogue.</b> Machines, attachments and spare parts on the website and the products in HubSpot come only from SAP Global. See the <a href="#catalogue">Products &amp; prices tab</a>.</li>
@@ -618,7 +630,8 @@
         <tr><th>Pipeline</th><th>When the PI is created in SAP</th><th>When the sales order is created</th></tr>
         <tr><td>Machinery</td><td>When the deal moves to <b>Order Confirmation</b>.</td><td>SAP team converts the PI.</td></tr>
         <tr><td>Rental</td><td>When the deal moves to <b>Order Confirmation (Rental Approved)</b>.</td><td>SAP team converts the PI.</td></tr>
-        <tr><td>Spare Parts</td><td>Automatically, a few minutes after the request arrives, as a <b>draft</b> for the parts team to price.</td><td>When the deal moves to <b>Order Confirmation</b>.</td></tr>
+        <tr><td>Spare Parts · website request</td><td>Automatically, a few minutes after the request arrives, as a <b>draft</b> for the parts team to price.</td><td>When the deal moves to <b>Order Confirmation</b>.</td></tr>
+        <tr><td>Spare Parts · deal made by hand</td><td>Only when someone clicks <b>Create PI</b> on the deal. Never from a stage. See <a href="#sp-create-pi">Create a PI from HubSpot</a>.</td><td>When the deal moves to <b>Order Confirmation</b>.</td></tr>
         <tr><td>Maintenance</td><td>When the client approves the service quotation.</td><td>SAP team creates the service order.</td></tr>
       </table>
     </div>
@@ -633,6 +646,12 @@
       <li>If today has no rate, SAP's most recent rate from the last 14 days is copied as today's rate.</li>
       <li>If there is no rate at all in the last 14 days, <b>the PI is not created</b>. Enter the rate in SAP, then ask Invocom to run it again.</li>
     </ol>
+    <h3>Customers in SAP</h3>
+    <ul class="checklist">
+      <li><b>An existing customer is reused.</b> Before creating a customer, SAP is searched by the contact's email and by the exact company name.</li>
+      <li><b>New customers follow HMD's numbering:</b> spare parts customers get an <b>AS…</b> number, machinery, rental and other customers a <b>C…</b> number, from each company's own series.</li>
+      <li><b>The deal needs a contact with an email.</b> Without one, no PI is created and a note on the deal says why.</li>
+    </ul>
   </section>
 </div>
 
@@ -923,6 +942,60 @@
     </div>
   </section>
 
+  <section id="sp-create-pi">
+    <h2>Create a PI from HubSpot</h2>
+    <p class="lead">For spare parts deals made by hand (phone, email, walk-in). Website requests already get their PI automatically.</p>
+    <div class="note">
+      <span class="label">Where</span>
+      Open the deal. The <b>Order Documents</b> card on the right shows two buttons: <b>Create PI</b> and <b>Link to PI</b>. They appear only on Spare Parts deals that have no PI yet. Once a PI exists, the card shows it instead.
+    </div>
+
+    <h3>Before you start</h3>
+    <ul class="checklist">
+      <li><b>Source Company Name</b> on the deal is the HMD company that will issue the PI. It decides the SAP database. Check it first: a hand-made deal often keeps a default value. To use another database, change <b>Source Company Name</b> on the deal.</li>
+      <li>The deal has an associated <b>contact with an email</b>. That is the SAP customer.</li>
+      <li>If the card says <b>(TEST database)</b>, the PI will go to the SAP test company, not a real one. Change Source Company Name first.</li>
+    </ul>
+
+    <h3>Create PI: step by step</h3>
+    <ol class="steps">
+      <li>Click <b>Create PI</b>. The <b>Parts for the PI</b> panel opens and shows the SAP database it will use. Any parts already on the deal are listed.</li>
+      <li>Add the parts in any of three ways:
+        <ul>
+          <li><b>Search spare parts</b>: type a part code or name (for example <i>60074504</i> or <i>bomag oil filter</i>) and add the result.</li>
+          <li><b>Add by part code</b>: type a code and quantity.</li>
+          <li><b>Paste from Excel or CSV</b>: copy two columns, part code and quantity, one part per row, and click <b>Add pasted rows</b>. A code without a quantity counts as 1.</li>
+        </ul>
+      </li>
+      <li>Set the quantities and remove any wrong line. Up to 200 parts per PI.</li>
+      <li>Read each part's status: <b>In SAP</b>, <b>Not in this DB</b>, <b>Inactive in SAP</b>, or <b>Not in the parts catalogue</b>. The footer counts them.</li>
+      <li>Click <b>Create PI with these parts</b> and confirm. The deal's line items are <b>replaced</b> by your list, and the PI is created in SAP.</li>
+      <li>After about a minute the PI number appears on the deal and the PI opens from the card with <b>View</b>. The parts team then prices it as usual (see <a href="#sp-stages">Stage by stage</a>).</li>
+    </ol>
+    <div class="action">
+      <span class="label">Parts not in the database</span>
+      A part that is <b>Not in this DB</b> or <b>Inactive in SAP</b> still goes on the PI, but as <b>MISSING ITEMS</b> with no price. Ask the SAP team to add the part to that company in SAP, or replace it with a part that is there.
+    </div>
+
+    <h3>Link to PI: a quotation that already exists in SAP</h3>
+    <ol class="steps">
+      <li>Click <b>Link to PI</b> and type the <b>SAP sales quotation number</b>.</li>
+      <li>Check the SAP database shown, and confirm. The card shows the quotation it found: customer, date, status and total.</li>
+      <li>Confirm again. The quotation is linked to the deal, and the deal's line items and amount are replaced by the PI's lines from SAP.</li>
+    </ol>
+
+    <h3>If the button says it can't</h3>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Message</th><th>What you do</th></tr>
+        <tr><td>Choose the SAP database first</td><td>Set <b>Source Company Name</b> on the deal, then open the card again.</td></tr>
+        <tr><td>The deal has no contact</td><td>Associate the customer's contact (with an email) to the deal.</td></tr>
+        <tr><td>The deal has no line items</td><td>Add the parts in the panel, or on the deal, first.</td></tr>
+        <tr><td>No PI after a few minutes</td><td>Look for a note on the deal: it says what is missing (company or contact email). Also check that SAP has today's exchange rate for that company.</td></tr>
+      </table>
+    </div>
+  </section>
+
   <section id="sp-stages">
     <h2>Stage by stage</h2>
     <p class="lead">What happens by itself, what the HMD team does, and who is notified. C = client email, I = team alert.</p>
@@ -934,8 +1007,8 @@
       <div class="stage-body">
         <div class="stage-col c-auto"><span class="col-title">⚡ Automatic</span><ul><li class="none">Nothing</li></ul></div>
         <div class="stage-col c-hmd"><span class="col-title">✎ HMD team</span><ul>
-          <li>Every parts request must come through the website. Emails to info@, direct emails to sales staff and WhatsApp (Rasayel) leads get a reply sending the customer to the <a href="https://hmd.invocom.me/spare-parts" target="_blank" rel="noopener">spare parts page</a>.</li>
-          <li>Do not create a parts deal by hand.</li>
+          <li>Send customers to the website first. Emails to info@, direct emails to sales staff and WhatsApp (Rasayel) leads get a reply sending the customer to the <a href="https://hmd.invocom.me/spare-parts" target="_blank" rel="noopener">spare parts page</a>.</li>
+          <li>If you create a parts deal by hand, its PI is not created automatically. Use <b>Create PI</b> on the deal (see <a href="#sp-create-pi">Create a PI from HubSpot</a>).</li>
         </ul></div>
         <div class="stage-col c-notify"><span class="col-title">Notified</span><ul><li class="none">Nobody</li></ul></div>
       </div>
@@ -948,7 +1021,8 @@
           <li>Deal, contact and company created; owner notified. The urgency from the cart is saved on the deal.</li>
           <li>Machine down: deal priority set to <b>High</b>.</li>
           <li>The client receives the request reference.</li>
-          <li>The Entity Name is set from the country, and a <b>draft PI</b> is created in that entity's SAP database with the requested parts. PI status = <b>Draft</b>.</li>
+          <li>Website requests: the Entity Name is set from the country, and a <b>draft PI</b> is created in that entity's SAP database with the requested parts. PI status = <b>Draft</b>.</li>
+          <li>Deals made by hand: no PI until someone clicks <b>Create PI</b>.</li>
           <li>Still unpriced after 24 h: the deal owner is alerted. After 48 h: the Head of Sales.</li>
         </ul></div>
         <div class="stage-col c-hmd"><span class="col-title">✎ HMD team</span><ul>
@@ -1406,6 +1480,81 @@
 </div>
 
 <!-- =====================================================================
+     TAB · WEBSITE CONTENT (CMS)
+     ===================================================================== -->
+<div class="tab-panel" id="cms" data-title="Website content">
+
+  <div class="panel-head">
+    <div class="eyebrow">The CMS</div>
+    <h2>Updating the website's content</h2>
+    <p>Page texts, banners, homepage slides, industry pages and the FAQ are changed in the CMS, without a developer. Products and prices still come from SAP.</p>
+  </div>
+
+  <section id="cms-access">
+    <h2>Getting access</h2>
+    <p class="lead">The CMS is a separate admin site with its own sign-in.</p>
+    <ul class="checklist">
+      <li><b>Ask Invocom for an account.</b> Invocom shares the CMS link and creates your user.</li>
+      <li><b>Two roles:</b> <b>Editor</b> writes and publishes content; <b>Admin</b> also manages users.</li>
+      <li><b>Forgot your password?</b> Ask Invocom or a CMS admin to reset it. The CMS does not send reset emails.</li>
+    </ul>
+  </section>
+
+  <section id="cms-what">
+    <h2>What you can change</h2>
+    <p class="lead">The CMS menu has four groups.</p>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Menu group</th><th>What is in it</th></tr>
+        <tr><td>Pages</td><td>The texts of: About us, HMD Work, WeGreen, Tuboshu ForLife, Brands, the Industries page, the six industry pages (shared texts), the FAQ page, Contact us, Privacy policy, and Terms and conditions.<br>The <b>Industries</b> list: each industry's name, image, and optional page banner and call to action.<br>The <b>FAQ</b>: every question and answer, and whether it shows on the site.</td></tr>
+        <tr><td>Images</td><td><b>Page banners</b>: the banner at the top of each page, with a desktop and a phone image.<br><b>Homepage slides</b>: title, sub text, desktop and phone images, Buy and Rent links, and whether the slide shows.</td></tr>
+        <tr><td>Knowledge Hub</td><td>Articles and videos. <span class="tag planned">Planned</span> The website still shows the current Knowledge Hub; Invocom will tell you when it switches to the CMS.</td></tr>
+        <tr><td>Settings</td><td>Users (admins only).</td></tr>
+      </table>
+    </div>
+    <div class="note">
+      <span class="label">Not in the CMS</span>
+      <ul>
+        <li><b>Products, prices, specifications and photos of machines and parts</b>: they come from SAP Global (see <a href="#catalogue">Products &amp; prices</a>).</li>
+        <li><b>The brand list and logos</b>, the ForLife calculator and rates, product card labels, and page titles for search engines: ask Invocom.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cms-edit">
+    <h2>How to update a page</h2>
+    <ol class="steps">
+      <li>Sign in to the CMS and open the page or item from the left menu (for example <b>Pages → About us</b>).</li>
+      <li>Change the text in its field. Long texts have a small editor for headings, bold, lists and links.</li>
+      <li>Click <b>Save</b>. Articles and videos are saved as drafts automatically: click <b>Publish</b> to put them on the site.</li>
+      <li>Open the website page and refresh. The change shows within a few seconds, at most about one minute.</li>
+    </ol>
+    <div class="rule-box">
+      <span class="label">Good habits</span>
+      <ul>
+        <li><b>To hide an FAQ or a homepage slide</b>, untick <b>Show on the site</b> instead of deleting it.</li>
+        <li><b>Links in slides</b> are website paths, for example <code>/buy?category=Excavator</code>.</li>
+        <li><b>A banner field left empty</b> keeps the current image.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="cms-images">
+    <h2>Adding an image</h2>
+    <p class="lead">Images are kept in HubSpot. The CMS stores only their link.</p>
+    <ol class="steps">
+      <li>Upload the image to HubSpot's file manager (<b>Files</b> in HubSpot).</li>
+      <li>Copy the file's link. It starts with <code>https://info.hmd.group/hubfs/</code>.</li>
+      <li>Paste the link into the image field in the CMS and save.</li>
+    </ol>
+    <div class="note">
+      <span class="label">Other links are refused</span>
+      An image link from anywhere else (Google Drive, WhatsApp, another website) is not accepted. Upload it to HubSpot first. Use a phone-sized image for the phone fields so pages load quickly on mobile.
+    </div>
+  </section>
+</div>
+
+<!-- =====================================================================
      TAB 7 · NOTIFICATIONS
      ===================================================================== -->
 <div class="tab-panel" id="notifications" data-title="Notifications">
@@ -1530,6 +1679,10 @@
         <tr><td>A machine is missing from the website</td><td>Check in SAP Global that it is <b>published</b> and typed <b>Product</b>. A spare part typed Product (or the reverse) lands in the wrong catalogue.</td></tr>
         <tr><td>A dash (—) for IBAN or SWIFT on the PI</td><td>SAP has no value. Ask the SAP team to complete the company's bank details.</td></tr>
         <tr><td>A deal from an @invocom.me address</td><td>An Invocom test. It is owned by Invocom and can be ignored.</td></tr>
+        <tr><td>No Create PI button on a spare parts deal</td><td>The deal already has a PI (the card shows it), or it is not in the Spare Parts pipeline. If neither, refresh the page; if still missing, contact Invocom.</td></tr>
+        <tr><td>The card says "(TEST database)"</td><td>Source Company Name on the deal points to the SAP test company. Set the real HMD company before creating the PI.</td></tr>
+        <tr><td>A website change in the CMS doesn't show</td><td>Check you clicked Save (or Publish for articles and videos), wait a minute and refresh the page.</td></tr>
+        <tr><td>The CMS refuses an image link</td><td>Upload the image to HubSpot's file manager and use that link (it starts with https://info.hmd.group/hubfs/).</td></tr>
         <tr><td>SAP order creation fails</td><td>Check the order card on the deal, then contact Invocom or the SAP administrator. Do not move the stage again until they confirm.</td></tr>
       </table>
     </div>
@@ -1575,7 +1728,7 @@
 </div>
 
 <footer>
-  Prepared by Invocom for the HMD team · Version 3 · 11 November 2026
+  Prepared by Invocom for the HMD team · Version 4 · 2 December 2026
 </footer>
 
 <script>
